@@ -1,12 +1,4 @@
-import { Button } from '@/components/ui/button';
-import { ArrowRight } from 'lucide-react';
-
 export default function Hero() {
-  const scrollToProducts = () => {
-    const element = document.getElementById('products');
-    element?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <section className="relative py-20 md:py-24 lg:py-32 overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-background" />
@@ -20,15 +12,6 @@ export default function Hero() {
           <p className="text-lg md:text-xl text-muted-foreground mb-8">
             Discover our collection of scientifically-backed, natural supplements designed to support your wellness journey. From weight loss to brain health, we have solutions for every aspect of your well-being.
           </p>
-          <div className="flex flex-wrap gap-4">
-            <Button size="lg" onClick={scrollToProducts} data-testid="button-explore-products">
-              Explore Products
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Button>
-            <Button size="lg" variant="outline" data-testid="button-learn-more">
-              Learn More
-            </Button>
-          </div>
         </div>
       </div>
 

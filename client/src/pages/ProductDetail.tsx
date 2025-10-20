@@ -3,7 +3,7 @@ import { getProductBySlug } from '@/lib/products';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Check, ArrowLeft, ShoppingCart } from 'lucide-react';
+import { Check, ArrowLeft, ExternalLink, AlertCircle } from 'lucide-react';
 import { Link } from 'wouter';
 import NotFound from './not-found';
 
@@ -24,6 +24,15 @@ export default function ProductDetail() {
             Back to Products
           </Button>
         </Link>
+
+        <Card className="p-6 mb-8 bg-muted/50 border-l-4 border-l-primary">
+          <div className="flex gap-3">
+            <AlertCircle className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
+            <div className="text-sm text-muted-foreground">
+              <strong className="text-foreground">Affiliate Disclosure:</strong> This page contains affiliate links. We may earn a commission if you make a purchase through these links at no additional cost to you. We only recommend products we believe may provide value.
+            </div>
+          </div>
+        </Card>
 
         <div className="grid md:grid-cols-2 gap-12 mb-16">
           <div className="flex items-center justify-center">
@@ -51,13 +60,10 @@ export default function ProductDetail() {
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-4">
-              <Button size="lg" data-testid="button-order-now">
-                <ShoppingCart className="mr-2 h-5 w-5" />
-                Order Now
-              </Button>
-              <Button size="lg" variant="outline" data-testid="button-contact">
-                Contact Us
+            <div>
+              <Button size="lg" data-testid="button-visit-website">
+                <ExternalLink className="mr-2 h-5 w-5" />
+                Visit Official Website
               </Button>
             </div>
           </div>
