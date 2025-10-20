@@ -1,5 +1,6 @@
 import { useRoute } from 'wouter';
 import { getProductBySlug } from '@/lib/products';
+import { productDetails } from '@/lib/productDetails';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -10,8 +11,9 @@ import NotFound from './not-found';
 export default function ProductDetail() {
   const [, params] = useRoute('/product/:slug');
   const product = params?.slug ? getProductBySlug(params.slug) : undefined;
+  const details = product ? productDetails[product.slug] : undefined;
 
-  if (!product) {
+  if (!product || !details) {
     return <NotFound />;
   }
 
@@ -29,7 +31,15 @@ export default function ProductDetail() {
           <div className="flex gap-3">
             <AlertCircle className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
             <div className="text-sm text-muted-foreground">
-              <strong className="text-foreground">Affiliate Disclosure:</strong> This page contains affiliate links. We may earn a commission if you make a purchase through these links at no additional cost to you. We only recommend products we believe may provide value.
+              <strong className="text-foreground">Affiliate Disclosure:</strong> This page contains affiliate links. We may earn a commission if you make a purchase through these links at no additional cost to you. We only recommend products we believe may provide value. Learn more on our YouTube channel{' '}
+              <a 
+                href="https://www.youtube.com/@longevitybite" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-primary hover:underline"
+              >
+                @longevitybite
+              </a>
             </div>
           </div>
         </Card>
@@ -69,7 +79,26 @@ export default function ProductDetail() {
           </div>
         </div>
 
-        <Card className="p-8 mb-12">
+        <Card className="p-8 mb-8">
+          <h2 className="text-2xl font-bold mb-6">How It Works</h2>
+          <p className="text-muted-foreground leading-relaxed">
+            {details.howItWorks}
+          </p>
+        </Card>
+
+        <Card className="p-8 mb-8">
+          <h2 className="text-2xl font-bold mb-6">Key Ingredients</h2>
+          <div className="space-y-6">
+            {details.ingredients.map((ingredient, index) => (
+              <div key={index} className="border-l-2 border-primary/30 pl-4">
+                <h3 className="font-semibold text-lg mb-2">{ingredient.name}</h3>
+                <p className="text-muted-foreground">{ingredient.benefit}</p>
+              </div>
+            ))}
+          </div>
+        </Card>
+
+        <Card className="p-8 mb-8">
           <h2 className="text-2xl font-bold mb-6">Key Benefits</h2>
           <ul className="grid md:grid-cols-2 gap-4">
             {product.benefits.map((benefit, index) => (
@@ -83,26 +112,32 @@ export default function ProductDetail() {
           </ul>
         </Card>
 
-        <Card className="p-8 bg-muted/50">
-          <div className="max-w-3xl">
-            <h2 className="text-2xl font-bold mb-4">Why Choose {product.name}?</h2>
-            <p className="text-muted-foreground mb-6">
-              Our {product.name} supplement is crafted with the highest quality standards, using scientifically-backed ingredients to deliver real results. Each batch is tested for purity and potency to ensure you receive a premium product every time.
+        {details.additionalSections.map((section, index) => (
+          <Card key={index} className="p-8 mb-8 bg-muted/50">
+            <h2 className="text-2xl font-bold mb-4">{section.title}</h2>
+            <p className="text-muted-foreground leading-relaxed whitespace-pre-line">
+              {section.content}
             </p>
-            <ul className="space-y-2 text-muted-foreground">
-              <li className="flex items-center gap-2">
-                <Check className="h-4 w-4 text-primary" />
-                100% natural ingredients
-              </li>
-              <li className="flex items-center gap-2">
-                <Check className="h-4 w-4 text-primary" />
-                Third-party tested for quality
-              </li>
-              <li className="flex items-center gap-2">
-                <Check className="h-4 w-4 text-primary" />
-                Made in FDA-registered facilities
-              </li>
-            </ul>
+          </Card>
+        ))}
+
+        <Card className="p-8 bg-primary/5 border-primary/20">
+          <div className="max-w-3xl">
+            <h2 className="text-2xl font-bold mb-4">Important Information</h2>
+            <p className="text-muted-foreground mb-6">
+              {product.name} is a dietary supplement designed to support your health goals. Individual results may vary. This product is not intended to diagnose, treat, cure, or prevent any disease. Always consult with a qualified healthcare professional before starting any new supplement regimen, especially if you have pre-existing conditions or are taking medications.
+            </p>
+            <p className="text-sm text-muted-foreground">
+              These statements have not been evaluated by the Food and Drug Administration. For more health and wellness information, visit our YouTube channel{' '}
+              <a 
+                href="https://www.youtube.com/@longevitybite" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-primary hover:underline font-medium"
+              >
+                @longevitybite
+              </a>
+            </p>
           </div>
         </Card>
       </div>
