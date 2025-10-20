@@ -1,12 +1,12 @@
-import mitolynImg from '@assets/generated_images/Mitolyn_weight_loss_supplement_bottle_d8e8dc48.png';
-import prostativeImg from '@assets/generated_images/ProstaVive_prostate_health_supplement_bottle_b1cf1e64.png';
-import prodentimImg from '@assets/generated_images/ProDentim_dental_health_supplement_bottle_937b2ae2.png';
-import gluco6Img from '@assets/generated_images/Gluco6_blood_sugar_supplement_bottle_f860e873.png';
-import brainSongImg from '@assets/generated_images/Brain_Song_cognitive_supplement_bottle_027b6b0d.png';
-import jointGenesisImg from '@assets/generated_images/Joint_Genesis_joint_health_bottle_2bd9269a.png';
-import thyrafemmeImg from '@assets/generated_images/Thyrafemme_women\'s_health_supplement_bottle_155fc86f.png';
-import quietumPlusImg from '@assets/generated_images/Quietum_Plus_hearing_supplement_bottle_1e43c053.png';
-import yuSleepImg from '@assets/generated_images/Yu_Sleep_supplement_bottle_cbc6ff06.png';
+import mitolynImg from '@assets/Screenshot 2025-10-20 at 10.59.12_1760940371155.png';
+import prostativeImg from '@assets/Screenshot 2025-10-20 at 11.01.05_1760940371156.png';
+import prodentimImg from '@assets/Screenshot 2025-10-20 at 11.01.44_1760940371156.png';
+import gluco6Img from '@assets/Screenshot 2025-10-20 at 11.02.09_1760940371157.png';
+import brainSongImg from '@assets/Screenshot 2025-10-20 at 11.04.38_1760940371160.png';
+import jointGenesisImg from '@assets/Screenshot 2025-10-20 at 11.02.32_1760940371157.png';
+import thyrafemmeImg from '@assets/Screenshot 2025-10-20 at 11.03.09_1760940371158.png';
+import quietumPlusImg from '@assets/Screenshot 2025-10-20 at 11.03.31_1760940371158.png';
+import yuSleepImg from '@assets/Screenshot 2025-10-20 at 11.04.04_1760940371159.png';
 
 export interface Product {
   id: string;
